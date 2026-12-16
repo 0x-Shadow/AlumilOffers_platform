@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Europa v1.5.5 - Προσφορές Αλουμινάδων για Windows
+Europa v1.6.0 - Προσφορές Αλουμινάδων για Windows
 Dashboard | Νέα Προσφορά (μία οθόνη) | Κατάλογος | Στοιχεία+Λογότυπο | PDF με ΦΠΑ
 """
-__version__ = "1.5.5"
+__version__ = "1.6.0"
 APP_NAME = "Europa"
 import os, sqlite3, json, shutil, re, html, sys, subprocess, unicodedata, urllib.parse, math
 import csv, queue, threading, time, traceback, webbrowser
@@ -477,39 +477,39 @@ def seed_default_designs(c):
 
     presets = [
         ("Π-101", "ΔΙΦΥΛΛΟ ΕΠΑΛΛΗΛΟ ΜΕ ΣΙΤΑ (S398-S384-S490-S382-S463)", "Συρόμενο",
-         "ALUMIL/S350 ALUTHERM", "ΑΝΘΡΑΚΙ RAL 8.85 (ΘΕΡΜΟ)", "330", "235", "1ος-ΓΩΝΙΑΚΟ", 3400.0,
-         "Ενεργοκαύφωμα συρομένο επάλληλο ALUMIL. Υαλοπίνακες 4 εποχής, Rolô ηλεκτροκίνητο, κλειδαρίες ασφαλείας, σίτα συρομένη.",
+         "EUROPA/S350 ALUTHERM", "ΑΝΘΡΑΚΙ RAL 8.85 (ΘΕΡΜΟ)", "330", "235", "1ος-ΓΩΝΙΑΚΟ", 3400.0,
+         "Ενεργοκαύφωμα συρομένο επάλληλο EUROPA. Υαλοπίνακες 4 εποχής, Rolô ηλεκτροκίνητο, κλειδαρίες ασφαλείας, σίτα συρομένη.",
          "thumb_s350_shutter_screen.png"),
         ("Π-102", "ΔΙΦΥΛΛΟ ΕΠΑΛΛΗΛΟ ΜΕ ΣΙΤΑ (S398-S384-S490-S382-S463)", "Συρόμενο",
-         "ALUMIL/S350 ALUTHERM", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "255", "75", "1ος-ΓΩΝΙΑΚΟ", 1300.0,
-         "Ενεργοκαύφωμα συρομένο επάλληλο ALUMIL. Υαλοπίνακες 4 εποχής, κλειδαρίες ασφαλείας, σίτα συρομένη.",
+         "EUROPA/S350 ALUTHERM", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "255", "75", "1ος-ΓΩΝΙΑΚΟ", 1300.0,
+         "Ενεργοκαύφωμα συρομένο επάλληλο EUROPA. Υαλοπίνακες 4 εποχής, κλειδαρίες ασφαλείας, σίτα συρομένη.",
          "thumb_s350_screen.png"),
         ("Π-103", "ΜΟΝΟΦΥΛΛΟ ΑΝΟΙΓΟΜΕΝΟ ΦΕΓΓΙΤΗΣ (19652, 19676, 11454)", "Παράθυρο",
-         "ALUMIL/ALUMIL M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "243", "75", "1ος-ΓΩΝΙΑΚΟ", 850.0,
-         "Ενεργοκαύφωμα ανοιγόμενο φεγγιτής ALUMIL. Υαλοπίνακες 4 εποχής, σίτα σταθερή εξωτερικά, μηχανισμός ανακλίσεως.",
+         "EUROPA/M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "243", "75", "1ος-ΓΩΝΙΑΚΟ", 850.0,
+         "Ενεργοκαύφωμα ανοιγόμενο φεγγιτής EUROPA. Υαλοπίνακες 4 εποχής, σίτα σταθερή εξωτερικά, μηχανισμός ανακλίσεως.",
          "thumb_m9660_transom.png"),
         ("Π-104", "ΔΙΦΥΛΛΟ ΑΝΟΙΓΟΜΕΝΟ ΤΖΑΜΙ (19652-19670-19682-11451)", "Παράθυρο",
-         "ALUMIL/ALUMIL M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "195", "235", "ΙΣΟΓΕΙΟ", 1800.0,
-         "Ενεργοκαύφωμα διπλό ανοιγόμενο ALUMIL. Υαλοπίνακες 4 εποχής, Rolô ηλεκτροκίνητο, ηλεκτρική σίτα καθετης, μηχανισμός ανακλίσεως.",
+         "EUROPA/M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "195", "235", "ΙΣΟΓΕΙΟ", 1800.0,
+         "Ενεργοκαύφωμα διπλό ανοιγόμενο EUROPA. Υαλοπίνακες 4 εποχής, Rolô ηλεκτροκίνητο, ηλεκτρική σίτα καθετης, μηχανισμός ανακλίσεως.",
          "thumb_m9660_casement_shutter.png"),
         ("Π-105", "ΜΠΑΛΚΟΝΟΠΟΡΤΑ ΔΙΦΥΛΛΗ ΑΝΟΙΓΟΜΕΝΗ ΜΕ ΡΟΛΟ & ΣΙΤΑ", "Μπαλκονόπορτα",
-         "ALUMIL/ALUMIL M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "140", "220", "ΣΑΛΟΝΙ", 1650.0,
-         "Ενεργοκαύφωμα μπαλκονόπορτα διπλό ανοιγόμενο ALUMIL. Υαλοπίνακες 4 εποχής, Rolô ηλεκτροκίνητο, σίτα πλισέ, μηχανισμός ανακλίσεως.",
+         "EUROPA/M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "140", "220", "ΣΑΛΟΝΙ", 1650.0,
+         "Ενεργοκαύφωμα μπαλκονόπορτα διπλό ανοιγόμενο EUROPA. Υαλοπίνακες 4 εποχής, Rolô ηλεκτροκίνητο, σίτα πλισέ, μηχανισμός ανακλίσεως.",
          "thumb_m9660_casement_shutter.png"),
         ("Π-106", "ΔΙΦΥΛΛΟ ΕΠΑΛΛΗΛΟ ΑΠΛΟ", "Συρόμενο",
-         "ALUMIL/S350 ALUTHERM", "ΛΕΥΚΟ RAL 9010", "160", "140", "ΥΠΝΟΔΩΜΑΤΙΟ", 750.0,
-         "Ενεργοκαύφωμα συρομένο επάλληλο ALUMIL. Υαλοπίνακες 4 εποχής, κλειδαρίες ασφαλείας, σίτα συρομένη.",
+         "EUROPA/S350 ALUTHERM", "ΛΕΥΚΟ RAL 9010", "160", "140", "ΥΠΝΟΔΩΜΑΤΙΟ", 750.0,
+         "Ενεργοκαύφωμα συρομένο επάλληλο EUROPA. Υαλοπίνακες 4 εποχής, κλειδαρίες ασφαλείας, σίτα συρομένη.",
          "thumb_s350_simple.png"),
         ("Π-107", "ΜΟΝΟΦΥΛΛΟ ΑΝΟΙΓΟΜΕΝΟ / ΑΝΑΚΛΙΝΟΜΕΝΟ ΠΑΡΑΘΥΡΟ", "Παράθυρο",
-         "ALUMIL/ALUMIL M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "80", "120", "ΚΟΥΖΙΝΑ", 480.0,
-         "Παράθυρο μονοφύλλο ανοιγόμενο/ανακλινόμενο ALUMIL. Υαλοπίνακες 4 εποχής, σίτα καθετη με ελατήριο, περιμετρικός μηχανισμός.",
+         "EUROPA/M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "80", "120", "ΚΟΥΖΙΝΑ", 480.0,
+         "Παράθυρο μονοφύλλο ανοιγόμενο/ανακλινόμενο EUROPA. Υαλοπίνακες 4 εποχής, σίτα καθετη με ελατήριο, περιμετρικός μηχανισμός.",
          "thumb_m9660_single_casement.png"),
         ("Π-108", "ΣΤΑΘΕΡΟ ΠΛΑΙΣΙΟ / ΒΙΤΡΙΝΑ", "Σταθερό",
-         "ALUMIL/ALUMIL M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "200", "150", "ΧΩΛ", 620.0,
-          "Σταθερό πλαίσιο ALUMIL. Υαλοπίνακες 4 εποχής,ψηλή θερμο & ήχομονωση.",
+         "EUROPA/M9660", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "200", "150", "ΧΩΛ", 620.0,
+          "Σταθερό πλαίσιο EUROPA. Υαλοπίνακες 4 εποχής,ψηλή θερμο & ήχομονωση.",
          "thumb_fixed.png"),
         ("Π-109", "ΠΟΡΤΑ ΕΙΣΟΔΟΥ ΑΛΟΥΜΙΝΙΟΥ", "Πόρτα",
-         "ALUMIL/SMARTIA M11000", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "100", "220", "ΚΥΡΙΑ ΕΙΣΟΔΟΣ", 1450.0,
+         "EUROPA/SMARTIA M11000", "ΑΝΘΡΑΚΙ RAL ΘΕΡΜΟ", "100", "220", "ΚΥΡΙΑ ΕΙΣΟΔΟΣ", 1450.0,
          "Πόρτα εισόδου αλουμινίου με θερμοδικοπη, πανελ INOX, κλειδαρία ασφαλείας 5 σημ., μεντεσέδες 3D, πομπόλο μπαρά INOX 80cm.",
          "thumb_door.png"),
         ("Π-110", "ΔΙΦΥΛΛΟ ΕΠΑΛΛΗΛΟ EUROPA 5500 HYBRID", "Συρόμενο",
@@ -520,6 +520,26 @@ def seed_default_designs(c):
     for p in presets:
         c.execute("""INSERT INTO designs(code,name,category,series,color,width,height,location,price,descr,image)
                      VALUES(?,?,?,?,?,?,?,?,?,?,?)""", p)
+
+def _migrate_alumil_products(c):
+    """One-time clean-up for databases created before the Europa rebrand.
+
+    Stored designs may still carry ALUMIL series/descriptions (the PDF
+    already translates them at print time; this fixes the catalog itself).
+    Idempotent: after the first run no ALUMIL/ series remain.
+    """
+    try:
+        c.execute("""UPDATE designs SET series = CASE
+            WHEN upper(series) = 'ALUMIL/ALUMIL M9660' THEN 'EUROPA/M9660'
+            WHEN upper(series) LIKE 'ALUMIL/%' THEN 'EUROPA/' || substr(series, 8)
+            ELSE series END
+            WHERE upper(series) LIKE 'ALUMIL/%'""")
+        c.execute("UPDATE designs SET descr = replace(descr, 'ALUMIL', 'EUROPA') "
+                  "WHERE descr LIKE '%ALUMIL%'")
+        c.execute("UPDATE designs SET name = replace(name, 'ALUMIL', 'EUROPA') "
+                  "WHERE upper(name) LIKE '%ALUMIL%'")
+    except Exception:
+        pass
 
 def init_db():
     c = db()
@@ -579,6 +599,7 @@ def init_db():
             ("Τοποθέτηση / Εργασία", "τεμ.", 80.0),
         ]
         c.executemany("INSERT INTO materials(name,unit,price) VALUES(?,?,?)", demo)
+    _migrate_alumil_products(c)
     if c.execute("SELECT COUNT(*) c FROM designs").fetchone()["c"] == 0:
         seed_default_designs(c)
     c.commit(); c.close()
@@ -615,6 +636,52 @@ def img_path(name):
         return None
     p = os.path.join(IMG_DIR, b)
     return p if os.path.exists(p) else None
+
+_CTK_IMG_CACHE = {}
+
+def ctk_image_cached(path, max_w, max_h, min_w=1, min_h=1, upscale=True):
+    """Decoded+resized CTkImage, cached by (path, size, mtime).
+
+    Search/filter views rebuild their cards on every keystroke; without this
+    cache each rebuild re-opens and re-resizes every full-size photo from
+    disk, which is the main source of typing lag with many designs.
+    """
+    try:
+        stamp = os.path.getmtime(path)
+    except OSError:
+        stamp = 0
+    key = (os.path.abspath(path), int(max_w), int(max_h), int(min_w), int(min_h),
+           bool(upscale), stamp)
+    hit = _CTK_IMG_CACHE.get(key)
+    if hit is not None:
+        return hit
+    with PILImage.open(path) as im:
+        w0, h0 = im.size
+        s = min(max_w / w0, max_h / h0)
+        if not upscale:
+            s = min(s, 1.0)
+        tw, th = max(int(min_w), int(w0 * s)), max(int(min_h), int(h0 * s))
+        small = im.resize((tw, th), PILImage.Resampling.LANCZOS)
+    img = ctk.CTkImage(light_image=small, size=(tw, th))
+    if len(_CTK_IMG_CACHE) > 250:
+        _CTK_IMG_CACHE.clear()
+    _CTK_IMG_CACHE[key] = img
+    return img
+
+def _debounced(widget, delay_ms, fn):
+    """Return a handler that runs fn once, delay_ms after the LAST call."""
+    job = {"id": None}
+    def schedule(*_args):
+        if job["id"] is not None:
+            try:
+                widget.after_cancel(job["id"])
+            except Exception:
+                pass
+        def fire():
+            job["id"] = None
+            fn()
+        job["id"] = widget.after(delay_ms, fire)
+    return schedule
 
 def store_image(src):
     if os.path.getsize(src) > MAX_UPLOAD_BYTES:
@@ -1795,11 +1862,7 @@ class App(ctk.CTk):
             self._brand_name.configure(text=name if len(name) <= 24 else name[:23] + "…")
             lg = get_logo()
             if lg:
-                with PILImage.open(lg) as im:
-                    w0, h0 = im.size
-                s = min(170 / w0, 52 / h0, 1.0)
-                self._brand_img = ctk.CTkImage(light_image=PILImage.open(lg),
-                                              size=(max(1, int(w0*s)), max(1, int(h0*s))))
+                self._brand_img = ctk_image_cached(lg, 170, 52, upscale=False)
                 self._brand_img_label.configure(text="", image=self._brand_img)
             else:
                 self._brand_img = None
@@ -2273,10 +2336,7 @@ class App(ctk.CTk):
         lg = get_logo()
         if lg:
             try:
-                with PILImage.open(lg) as im:
-                    w0, h0 = im.size
-                s = min(120 / w0, 56 / h0)
-                self._logo_img = ctk.CTkImage(light_image=PILImage.open(lg), size=(int(w0*s), int(h0*s)))
+                self._logo_img = ctk_image_cached(lg, 120, 56)
                 ctk.CTkLabel(top, text="", image=self._logo_img).pack(side="left", padx=(0, 12))
             except Exception:
                 pass
@@ -2376,7 +2436,7 @@ class App(ctk.CTk):
             if n == 0:
                 ctk.CTkLabel(lst, text="Καμία προσφορά — πάτα «ΝΕΑ ΠΡΟΣΦΟΡΑ»!",
                              font=("Arial", 13), text_color=TXTG).pack(pady=24)
-        e_s.bind("<KeyRelease>", load)
+        e_s.bind("<KeyRelease>", _debounced(e_s, 250, load))
         load()
 
     def del_quote(self, i):
@@ -2644,10 +2704,7 @@ class App(ctk.CTk):
                 ph = None
                 if pth and os.path.exists(pth):
                     try:
-                        with PILImage.open(pth) as im:
-                            w0, h0 = im.size
-                        s = min(64 / w0, 50 / h0)
-                        ph = ctk.CTkImage(light_image=PILImage.open(pth), size=(max(24, int(w0 * s)), max(24, int(h0 * s))))
+                        ph = ctk_image_cached(pth, 64, 50, min_w=24, min_h=24)
                         self._thumbs.append(ph)
                     except Exception:
                         ph = None
@@ -2713,10 +2770,7 @@ class App(ctk.CTk):
                     pth = img_path(d.get("image"))
                     if pth:
                         try:
-                            with PILImage.open(pth) as im:
-                                w0, h0 = im.size
-                            s = min(95 / w0, 75 / h0)
-                            ph = ctk.CTkImage(light_image=PILImage.open(pth), size=(max(20, int(w0 * s)), max(20, int(h0 * s))))
+                            ph = ctk_image_cached(pth, 95, 75, min_w=20, min_h=20)
                             picker_thumbs.append(ph)
                             ctk.CTkLabel(card, text="", image=ph, width=105).pack(side="left", padx=8, pady=6)
                         except Exception:
@@ -2793,7 +2847,7 @@ class App(ctk.CTk):
                 btn.pack(side="left", padx=2)
                 cat_btns.append((btn, cv))
 
-            e_s.bind("<KeyRelease>", lambda e: fill(e_s.get()))
+            e_s.bind("<KeyRelease>", _debounced(e_s, 250, lambda: fill(e_s.get())))
             fill()
 
         def edit_details(row):
@@ -3122,12 +3176,12 @@ class App(ctk.CTk):
                       command=lambda: self.bulk_import()).pack(side="left", padx=4)
         
         def reload_presets():
-            if messagebox.askyesno("Φόρτωση Προτύπων", "Να προστεθούν τα 10 βασικά πρότυπα κουφωμάτων Alumil & Europa;"):
+            if messagebox.askyesno("Φόρτωση Προτύπων", "Να προστεθούν τα 10 βασικά πρότυπα κουφωμάτων Europa;"):
                 c = db()
                 seed_default_designs(c)
                 c.commit(); c.close()
                 load()
-        ctk.CTkButton(bar, text="⭐ Πρότυπα Alumil", fg_color="#0284c7",
+        ctk.CTkButton(bar, text="⭐ Πρότυπα Europa", fg_color="#0284c7",
                       command=reload_presets).pack(side="left", padx=4)
         grid = ctk.CTkScrollableFrame(box, fg_color=CARD)
         grid.pack(fill="both", expand=True, padx=8, pady=8)
@@ -3158,10 +3212,7 @@ class App(ctk.CTk):
                 pth = img_path(r["image"])
                 if pth:
                     try:
-                        with PILImage.open(pth) as im:
-                            w0, h0 = im.size
-                        s = min(200 / w0, 140 / h0)
-                        photo = ctk.CTkImage(light_image=PILImage.open(pth), size=(int(w0*s), int(h0*s)))
+                        photo = ctk_image_cached(pth, 200, 140)
                         self._thumbs.append(photo)
                         ctk.CTkLabel(card, text="", image=photo).pack(padx=8, pady=(8, 2))
                     except Exception:
@@ -3183,7 +3234,7 @@ class App(ctk.CTk):
             if n == 0:
                 ctk.CTkLabel(grid, text="Κανένα σχέδιο.\nΠάτα «Νέο σχέδιο» ή «Εισαγωγή φακέλου».",
                              font=("Arial", 14), text_color=TXTG, justify="center").grid(row=0, column=0, columnspan=3, pady=40)
-        e_search.bind("<KeyRelease>", load)
+        e_search.bind("<KeyRelease>", _debounced(e_search, 250, load))
         cb_cat.configure(command=load)
         load()
 
@@ -3266,10 +3317,7 @@ class App(ctk.CTk):
                 prev["lbl"].destroy(); prev["lbl"] = None
             if pth:
                 try:
-                    with PILImage.open(pth) as im:
-                        w0, h0 = im.size
-                    s = min(300 / w0, 180 / h0)
-                    ph = ctk.CTkImage(light_image=PILImage.open(pth), size=(int(w0*s), int(h0*s)))
+                    ph = ctk_image_cached(pth, 300, 180)
                     prev["lbl"] = ctk.CTkLabel(frm, text="", image=ph)
                     prev["lbl"].image = ph
                     prev["lbl"].pack(pady=6)
@@ -3285,7 +3333,7 @@ class App(ctk.CTk):
             ents[key] = e
         row("Κωδικός σχεδίου * (π.χ. Π-101)", "code", data.get("code", ""))
         row("Όνομα * (π.χ. Συρόμενο δίφυλλο)", "name", data.get("name", ""))
-        row("Σειρά (π.χ. ALUMIL/S350 ALUTHERM, M9660)", "series", data.get("series", ""))
+        row("Σειρά (π.χ. EUROPA/S350 ALUTHERM, M9660)", "series", data.get("series", ""))
         row("Χρώμα (π.χ. ΑΝΘΡΑΚΙ RAL 8.85 ΘΕΡΜΟ)", "color", data.get("color", ""))
         row("Τοποθέτηση (π.χ. 1ος-ΓΩΝΙΑΚΟ, ΙΣΟΓΕΙΟ)", "location", data.get("location", ""))
         ctk.CTkLabel(frm, text="Κατηγορία", font=("Arial", 12, "bold")).pack(anchor="w")
@@ -3438,7 +3486,7 @@ class App(ctk.CTk):
                                 (e_n.get().strip(), e_u.get(), pr)); c.commit(); c.close()
             e_n.delete(0, "end"); e_p.delete(0, "end"); load()
         ctk.CTkButton(fr, text="＋ Προσθήκη", font=("Arial", 13, "bold"), command=add).pack(side="left", padx=6)
-        e_search.bind("<KeyRelease>", load)
+        e_search.bind("<KeyRelease>", _debounced(e_search, 250, load))
         load()
 
     def render_customers(self, box):
@@ -3520,7 +3568,7 @@ class App(ctk.CTk):
                 e.delete(0, "end")
             load()
         ctk.CTkButton(fr, text="＋ Προσθήκη", font=("Arial", 13, "bold"), command=add).pack(side="left", padx=6)
-        e_search.bind("<KeyRelease>", load)
+        e_search.bind("<KeyRelease>", _debounced(e_search, 250, load))
         load()
 
     # ---------- ΣΤΟΙΧΕΙΑ & ΛΟΓΟΤΥΠΟ ----------
@@ -3547,10 +3595,7 @@ class App(ctk.CTk):
         lg = get_logo()
         if lg:
             try:
-                with PILImage.open(lg) as im:
-                    w0, h0 = im.size
-                s = min(240 / w0, 150 / h0)
-                self._logo_img = ctk.CTkImage(light_image=PILImage.open(lg), size=(int(w0*s), int(h0*s)))
+                self._logo_img = ctk_image_cached(lg, 240, 150)
                 ctk.CTkLabel(right, text="", image=self._logo_img).pack(pady=6)
             except Exception:
                 ctk.CTkLabel(right, text="(σφάλμα εικόνας)", font=("Arial", 12)).pack(pady=6)

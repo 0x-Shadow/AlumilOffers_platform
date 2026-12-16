@@ -1,9 +1,9 @@
 ; Europa — professional Windows installer (Inno Setup 6)
-; Build: iscc /DMyAppVersion=1.5.5 installer.iss
+; Build: iscc /DMyAppVersion=1.6.0 installer.iss
 ; CI passes the version read from app.py, so the installer never drifts.
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.5"
+  #define MyAppVersion "1.6.0"
 #endif
 #define MyAppName "Europa"
 #define MyAppPublisher "Europa"
@@ -47,7 +47,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+; One-folder PyInstaller build (dist\Europa): exe + _internal next to it.
+; No self-unpacking on launch, so the app starts noticeably faster.
+Source: "dist\Europa\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 

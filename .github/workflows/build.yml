@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag name for release (e.g. v1.5.5)'
+        description: 'Tag name for release (e.g. v1.6.0)'
         required: false
-        default: 'v1.5.5'
+        default: 'v1.6.0'
 
 permissions:
   contents: write
@@ -61,9 +61,11 @@ jobs:
         run: |
           pyinstaller --clean Europa.spec
 
-      - name: Prepare executable for installer
+      - name: Prepare portable zip (one-folder build)
+        shell: pwsh
         run: |
-          copy dist\Europa.exe .\Europa.exe
+          Compress-Archive -Path dist\Europa\* -DestinationPath Europa_portable.zip
+          Get-Item Europa_portable.zip | Select-Object Name, Length
 
       - name: Build Inno Setup Installer
         shell: powershell
@@ -83,7 +85,7 @@ jobs:
         shell: pwsh
         run: |
           $lines = @()
-          $files = @("Europa.exe") + @(Get-ChildItem -Filter "Setup_Europa_*.exe" | ForEach-Object { $_.Name })
+          $files = @("Europa_portable.zip") + @(Get-ChildItem -Filter "Setup_Europa_*.exe" | ForEach-Object { $_.Name })
           foreach ($name in $files) {
             $item = Get-Item $name
             $hash = (Get-FileHash $item.FullName -Algorithm SHA256).Hash.ToLower()
@@ -97,7 +99,7 @@ jobs:
         with:
           name: Europa-Windows-Build
           path: |
-            Europa.exe
+            Europa_portable.zip
             Setup_Europa_*.exe
             SHA256SUMS.txt
 
@@ -111,18 +113,19 @@ jobs:
             ## Europa ${{ steps.app_version.outputs.version }}
 
             ### Τι νέο υπάρχει (What's New)
+            - 🏷️ **Όλα τα προϊόντα Europa**: ο κατάλογος και τα πρότυπα δείχνουν πλέον παντού `EUROPA/…` (οι παλιές βάσεις καθαρίζονται αυτόματα στην πρώτη εκκίνηση).
+            - ⚡ **Ταχύτερη εκκίνηση**: η εφαρμογή δεν αποσυμπιέζεται πλέον σε προσωρινό φάκελο κάθε φορά που ανοίγει (one-folder build).
+            - 🔍 **Γρηγορότερη αναζήτηση**: οι εικόνες των σχεδίων αποθηκεύονται στη μνήμη και η αναζήτηση δεν ξαναχτίζει τη λίστα σε κάθε πάτημα κουμπιού.
             - 🔄 **Αυτόματες ενημερώσεις**: έλεγχος στην εκκίνηση, σύγχρονο παράθυρο ενημέρωσης, εγκατάσταση με ένα κλικ και επαλήθευση SHA-256.
-            - 🏷️ **Νέο όνομα: Europa** — ίδια δεδομένα, ίδια προσφορές, νέα εμφάνιση.
             - 💾 **Τα δεδομένα σας είναι στο `%APPDATA%\Europa`** — ούτε ενημέρωση ούτε απεγκατάσταση μπορεί να σβήσει προσφορές και πελάτες.
-            - 🧾 **Εξαγωγή για λογιστή** σε CSV/Excel, με ένα κλικ.
             - 🔒 **100% Offline**: All quote and customer data remains local.
 
             ### Αρχεία Εγκατάστασης (Downloads)
             - **`Setup_Europa_${{ steps.app_version.outputs.version }}.exe`** *(Προτεινόμενο)*: Πλήρης αυτόματος οδηγός εγκατάστασης για Windows 10/11.
-            - **`Europa.exe`**: Portable έκδοση χωρίς εγκατάσταση.
+            - **`Europa_portable.zip`**: Portable έκδοση χωρίς εγκατάσταση — αποσυμπιέστε και τρέξτε το `Europa.exe`.
             - **`SHA256SUMS.txt`**: hashes επαλήθευσης για τις λήψεις.
           files: |
-            Europa.exe
+            Europa_portable.zip
             Setup_Europa_*.exe
             SHA256SUMS.txt
           generate_release_notes: false
